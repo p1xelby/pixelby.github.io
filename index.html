@@ -1570,6 +1570,42 @@ body::before {
 .hscroll.is-pinned .hscroll-sticky { padding-top: 92px; box-sizing: border-box; }
 .hscroll.is-pinned .hs-tile { height: min(56vh, 540px); }
 .hscroll.is-pinned .hscroll-head { margin-bottom: clamp(1rem, 2.2vh, 1.8rem); }
+
+/* ---------- Content creator offers (Packages page) ---------- */
+.creator-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 860px) { .creator-grid { grid-template-columns: 1fr; } }
+.creator-card { display: flex; flex-direction: column; gap: .2rem; }
+.creator-card .icon-tile { margin-bottom: 1rem; }
+.creator-card .eyebrow { margin-bottom: .6rem; }
+.creator-card .h3 { margin-bottom: .4rem; }
+.creator-list { list-style: none; margin: 1.1rem 0 1.2rem; padding: 0; display: grid; gap: .5rem; }
+.creator-row { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; border-radius: 14px; border: 1px solid var(--hair); background: rgba(255, 255, 255, .03); }
+.creator-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; }
+.creator-row.is-in .creator-ico { background: rgba(118, 37, 232, .3); color: #E4D4FF; border: 1px solid rgba(166, 106, 255, .35); }
+.creator-row.is-extra .creator-ico { background: rgba(255, 201, 60, .14); color: #FFC93C; border: 1px solid rgba(255, 201, 60, .35); }
+.creator-label { flex: 1; color: #fff; font-weight: 500; }
+.creator-status { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: .25rem .55rem; border-radius: 999px; white-space: nowrap; }
+.creator-row.is-in .creator-status { color: #D6C2FF; background: rgba(118, 37, 232, .18); }
+.creator-row.is-extra .creator-status { color: #FFC93C; background: rgba(255, 201, 60, .1); }
+.creator-price .price-num { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.creator-prices { display: grid; gap: .3rem; margin-bottom: .4rem; }
+.creator-card .pkg-actions { margin-top: auto; padding-top: 1rem; }
+
+.creator-note {
+  display: flex; gap: 1rem; align-items: flex-start; margin-top: var(--gap); padding: 1.2rem 1.4rem; border-radius: 20px;
+  border: 1px solid rgba(255, 201, 60, .45); border-left: 4px solid #FFC93C;
+  background: linear-gradient(100deg, rgba(255, 201, 60, .12), rgba(255, 201, 60, .03) 60%), rgba(22, 19, 34, .6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -26px rgba(255, 201, 60, .45);
+}
+.creator-note-ico { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(255, 201, 60, .16); color: #FFC93C; border: 1px solid rgba(255, 201, 60, .4); }
+.creator-note-title { margin: 0 0 .35rem; font-family: var(--f-mono); font-size: .74rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #FFC93C; }
+.creator-note-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; color: #E8E4F2; }
+.creator-note-list li { position: relative; padding-left: 1.05rem; }
+.creator-note-list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #FFC93C; }
+.creator-note-list strong { color: #fff; font-weight: 600; }
+.creator-note-foot { margin: .5rem 0 0; font-size: .85rem; color: var(--text-3); }
+@media (max-width: 520px) { .creator-note { flex-direction: column; padding: 1.1rem; } }
 </style>
 </head>
 <body class="show-ph">
@@ -2430,6 +2466,62 @@ body::before {
     </article>
   </div>
       <p class="pkg-note muted reveal">All prices in NPR. Exclusive for education consultancies. Not an education consultancy? Email us for a custom quote.</p>
+    </div>
+  </section>
+  <section class="section" id="packages-content-creator" aria-labelledby="packages-creator-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Content creator</p>
+        <h2 class="h2" id="packages-creator-title">We create the content for you</h2>
+        <p class="lead">Need someone in front of the camera, not just behind the edit? Our content creator writes, performs and shoots short videos for your brand.</p>
+      </div>
+      <div class="creator-grid">
+        <article class="pkg-card creator-card is-featured reveal" id="packages-tiktok-creator">
+          <span class="pkg-badge pixel-font">All inclusive</span>
+          <span class="icon-tile"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></span>
+          <p class="eyebrow">TikTok only</p>
+          <h3 class="h3">TikTok content creator</h3>
+          <p class="muted">We handle everything for your TikTok: the idea and script, our creator on camera, and the shoot.</p>
+          <ul class="creator-list" aria-label="What is included">
+            <li class="creator-row is-in"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span><span class="creator-label">Script writing</span><span class="creator-status">Included</span></li>
+            <li class="creator-row is-in"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span><span class="creator-label">Acting by our content creator</span><span class="creator-status">Included</span></li>
+            <li class="creator-row is-in"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span><span class="creator-label">Shooting</span><span class="creator-status">Included</span></li>
+          </ul>
+          <p class="price is-small creator-price"><span class="price-num">Price on request</span></p>
+          <div class="pkg-actions">
+            <a class="btn btn-primary" href="#contact/email">Ask for TikTok pricing <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+        <article class="pkg-card creator-card reveal" id="packages-meta-reel-creator">
+          <span class="icon-tile"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10.5 12.2v5l4-2.5z"/></svg></span>
+          <p class="eyebrow">Meta reels</p>
+          <h3 class="h3">Meta reel content</h3>
+          <p class="muted">For Facebook and Instagram reels, we write the script and shoot the reel. Acting by our creator is optional, at an extra charge.</p>
+          <ul class="creator-list" aria-label="What is included">
+            <li class="creator-row is-in"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span><span class="creator-label">Script writing</span><span class="creator-status">Included</span></li>
+            <li class="creator-row is-in"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span><span class="creator-label">Shooting</span><span class="creator-status">Included</span></li>
+            <li class="creator-row is-extra"><span class="creator-ico"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span class="creator-label">Acting by our content creator</span><span class="creator-status">Extra charge</span></li>
+          </ul>
+          <div class="creator-prices">
+            <p class="price is-small"><span class="price-cur">NPR</span><span class="price-num">1,200</span><span class="price-unit">per reel, script and shoot</span></p>
+            <p class="price is-small"><span class="price-cur">NPR</span><span class="price-num">2,000</span><span class="price-unit">per reel, with our actor</span></p>
+          </div>
+          <div class="pkg-actions">
+            <a class="btn btn-ghost" href="#contact/email">Book a Meta reel <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <aside class="creator-note reveal" aria-label="Important note about content creator services">
+        <span class="creator-note-ico"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>
+        <div class="creator-note-body">
+          <p class="creator-note-title">Please note</p>
+          <ul class="creator-note-list">
+            <li><strong>TikTok:</strong> acting, script and shoot are <strong>all included</strong>.</li>
+            <li><strong>Meta reels:</strong> script and shoot are included. <strong>Acting by our creator is charged extra.</strong></li>
+          </ul>
+          <p class="creator-note-foot">All prices in NPR.</p>
+        </div>
+      </aside>
     </div>
   </section>
   <section class="section" id="packages-customize" aria-labelledby="packages-customize-title">
